@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dmong-studio</title>
+<meta name="description" content="Open-source tools for music and images, running in the browser: mm-js and VisualSeed.">
+<style>
+  :root {
+    color-scheme: dark;
+    --fond: #000000;
+    --carte: #0a0a0c;
+    --bord: #444;
+    --bord-survol: #777;
+    --texte: #e0e0e0;
+    --texte-doux: #b4b4b4;
+    --lien: #7cc4f5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--fond);
+    color: var(--texte);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    line-height: 1.55;
+  }
+  /* Fond : une image de VisualSeed en SVG (générateur « système solaire », graine
+     « systeme-solaire-13 », 1600 × 900), fixe, qui s'efface vers le bas dans la couleur de la
+     page. Pour en changer, mettre un autre fichier dans images/ et son nom dans url(…) ci-dessous.
+     Les deux lignes mask-image doivent garder les mêmes valeurs. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("images/systeme-solaire-systeme-solaire-13-1600x900.svg") center top / cover no-repeat;
+    opacity: 0.45;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, 0.5) 70%, transparent 100%);
+    pointer-events: none;
+  }
+  /* Une langue à la fois : l'autre est masquée, y compris pour les lecteurs d'écran. */
+  html[lang="en"] [data-l="fr"],
+  html[lang="fr"] [data-l="en"] { display: none; }
+
+  a { color: var(--lien); }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--lien);
+    outline-offset: 3px;
+  }
+
+  .entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+  }
+  .marque { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.02em; }
+  .langues { display: flex; gap: 0.5rem; }
+  .langues button {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--texte);
+    background: transparent;
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    padding: 0.25rem 0.8rem;
+    cursor: pointer;
+  }
+  .langues button[aria-pressed="true"] { border-color: var(--texte); background: rgba(255, 255, 255, 0.08); }
+
+  .accroche { max-width: 1080px; margin: 0 auto; padding: 4rem 1.5rem 1.5rem; }
+  .accroche h1 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.2; margin: 0 0 0.75rem; width: fit-content; }
+  .accroche p { color: var(--texte-doux); margin: 0; max-width: 46rem; font-size: 1.05rem; }
+.accroche p, .accroche h1 {
+  background-color: #0000008c;
+  padding: 10px;
+}
+  .projets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1.5rem;
+  }
+  .projet {
+    display: flex;
+    flex-direction: column;
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .projet:hover { border-color: var(--bord-survol); }
+  /* Cadre d'image des cartes : le dégradé reste visible tant que l'image manque. */
+  .projet-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #2f3b46, #262626);
+    border-bottom: 1px solid var(--bord);
+    overflow: hidden;
+  }
+  .projet-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+  .projet-texte { display: flex; flex-direction: column; gap: 0.75rem; padding: 1.25rem 1.5rem 1.5rem; flex: 1; }
+  .projet h2 { margin: 0; font-size: 1.4rem; display: flex; align-items: center; gap: 0.6rem; }
+  .projet h2 img { width: 40px; height: 40px; }
+  .projet .devise { margin: 0; font-weight: 600; }
+  .projet p { margin: 0; color: var(--texte-doux); }
+  .projet .licence { font-size: 0.9rem; }
+  .liens { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: 0.5rem; }
+  .liens a {
+    text-decoration: none;
+    color: var(--texte);
+    border: 1px solid var(--bord);
+    border-radius: 999px;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.95rem;
+  }
+  .liens a:hover { border-color: var(--texte); background: rgba(255, 255, 255, 0.07); }
+  .liens a.principal { background: #2e7d32; border-color: #2e7d32; color: #fff; }
+  .liens a.principal:hover { background: #388e3c; border-color: #388e3c; }
+
+  /* Projet pas encore publié : la carte porte data-etat="bientot", ses liens sont masqués et le
+     message d'attente s'affiche à leur place. Le jour de la publication, retirer data-etat="bientot". */
+  .attente { display: none; margin-top: auto; padding-top: 0.5rem; }
+  .attente p {
+    display: inline-block;
+    border: 1px dashed var(--bord);
+    border-radius: 999px;
+    padding: 0.35rem 0.95rem;
+    font-size: 0.95rem;
+  }
+  .projet[data-etat="bientot"] .liens { display: none; }
+  .projet[data-etat="bientot"] .attente { display: block; }
+
+  .pied {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 2.5rem;
+    color: var(--texte-doux);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+
+<header class="entete">
+  <div class="marque">dmong-studio</div>
+  <div class="langues" role="group" aria-label="Language / Langue">
+    <button type="button" data-choix="en" lang="en" aria-pressed="true">English</button>
+    <button type="button" data-choix="fr" lang="fr" aria-pressed="false">Français</button>
+  </div>
+</header>
+
+<main>
+  <section class="accroche">
+    <h1>
+      <span data-l="en" lang="en">#Modular music composition<br>#Generative images</span>
+      <span data-l="fr" lang="fr">#Composition musicale modulaire<br>#Images génératives</span>
+    </h1>
+    <p data-l="en" lang="en">mm-js and VisualSeed are two open-source programs. They run in the browser, with no installation and no account.</p>
+    <p data-l="fr" lang="fr">mm-js et VisualSeed sont deux logiciels libres. Ils fonctionnent dans le navigateur, sans installation ni compte.</p>
+  </section>
+
+  <section class="projets" aria-label="Projects">
+    <!-- data-etat="bientot" : mm-js n'est pas encore publié (liens masqués, message d'attente).
+         À retirer le jour où https://mm-js.fr et https://github.com/dmong-studio/mm-js répondent. -->
+    <article class="projet" data-etat="bientot">
+      <!-- Capture d'un graphe ouvert dans mm-js, à déposer dans images/mm-js-graphe.png
+           (1600 × 900 conseillé). Tant qu'elle manque, l'image se retire et le dégradé reste. -->
+      <div class="projet-image">
+        <img src="images/mm-js-graphe.png" width="1600" height="900"
+             data-alt-en="A graph open in the mm-js editor: nodes wired together, from generators to the output."
+             data-alt-fr="Un graphe ouvert dans l'éditeur de mm-js : des nœuds reliés, des générateurs jusqu'à la sortie."
+             alt="A graph open in the mm-js editor: nodes wired together, from generators to the output."
+             onerror="this.remove()">
+      </div>
+      <div class="projet-texte">
+        <!-- Logo servi par mm-js.fr (pas de copie ici) : il n'apparaît qu'une fois mm-js.fr en ligne,
+             jamais en local ; s'il ne répond pas, l'image se retire et le titre reste seul. -->
+        <h2><img src="https://mm-js.fr/resources/logo/logo-mmjs-badge.svg" width="40" height="40" alt="" onerror="this.remove()">mm-js</h2>
+        <p class="devise" data-l="en" lang="en">Compose, play and explore music by connecting nodes.</p>
+        <p class="devise" data-l="fr" lang="fr">Composer, jouer et explorer la musique en reliant des nœuds.</p>
+        <p data-l="en" lang="en">A visual, modular environment: generators, transformers and outputs wired together on a graph. Change a value, hear the result immediately. Then turn your graph into a standalone musical app that anyone can play without seeing the graph.</p>
+        <p data-l="fr" lang="fr">Un environnement visuel et modulaire : générateurs, transformateurs et sorties reliés sur un graphe. Changez une valeur, écoutez aussitôt le résultat. Puis transformez votre graphe en application musicale autonome, jouable par n'importe qui sans voir le graphe.</p>
+        <p class="licence" data-l="en" lang="en">AGPL v3 license, commercial license available.</p>
+        <p class="licence" data-l="fr" lang="fr">Licence AGPL v3, licence commerciale disponible.</p>
+        <div class="attente">
+          <p data-l="en" lang="en">mm-js will be online soon.</p>
+          <p data-l="fr" lang="fr">mm-js sera bientôt en ligne.</p>
+        </div>
+        <div class="liens">
+          <a class="principal" href="https://mm-js.fr">
+            <span data-l="en" lang="en">Open mm-js</span><span data-l="fr" lang="fr">Ouvrir mm-js</span>
+          </a>
+          <a href="https://github.com/dmong-studio/mm-js">
+            <span data-l="en" lang="en">Source code</span><span data-l="fr" lang="fr">Code source</span>
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <article class="projet">
+      <!-- Capture de la page des galeries de VisualSeed, images/visualseed-galeries.png (1600 × 900). -->
+      <div class="projet-image">
+        <img src="images/visualseed-galeries.png" width="800" height="450"
+             data-alt-en="The VisualSeed galleries: images from several generators."
+             data-alt-fr="Les galeries de VisualSeed : des images de plusieurs générateurs."
+             alt="The VisualSeed galleries: images from several generators."
+             onerror="this.remove()">
+      </div>
+      <div class="projet-texte">
+        <h2>VisualSeed</h2>
+        <p class="devise" data-l="en" lang="en">One seed, one image.</p>
+        <p class="devise" data-l="fr" lang="fr">Une graine, une image.</p>
+        <p data-l="en" lang="en">Deterministic, royalty-free abstract images, in plain JavaScript, with no dependency and no build step. The same text always gives the same image, on any machine. 58 ready-made generators, and a Lab to create new ones without writing code.</p>
+        <p data-l="fr" lang="fr">Des images abstraites déterministes et libres de droits, en JavaScript pur, sans dépendance ni étape de build. Le même texte redonne toujours la même image, sur n'importe quelle machine. 58 générateurs prêts à l'emploi, et un Labo pour en créer sans écrire de code.</p>
+        <p class="licence" data-l="en" lang="en">MIT license. The background of this page is drawn by VisualSeed.</p>
+        <p class="licence" data-l="fr" lang="fr">Licence MIT. Le fond de cette page est dessiné par VisualSeed.</p>
+        <div class="liens">
+          <a class="principal" href="/visualseed/demo.html">
+            <span data-l="en" lang="en">Live demo</span><span data-l="fr" lang="fr">Démonstration</span>
+          </a>
+          <a href="/visualseed/">
+            <span data-l="en" lang="en">Galleries</span><span data-l="fr" lang="fr">Galeries</span>
+          </a>
+          <a href="/visualseed/lab.html">
+            <span data-l="en" lang="en">Lab</span><span data-l="fr" lang="fr">Labo</span>
+          </a>
+          <a href="https://github.com/dmong-studio/visualseed">
+            <span data-l="en" lang="en">Source code</span><span data-l="fr" lang="fr">Code source</span>
+          </a>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer class="pied">
+  <a href="https://github.com/dmong-studio">dmong-studio <span data-l="en" lang="en">on GitHub</span><span data-l="fr" lang="fr">sur GitHub</span></a>
+</footer>
+
+<script>
+  // Langue : le choix enregistré, sinon celle du navigateur (français ou anglais).
+  (function () {
+    var textes = {
+      en: { description: 'Open-source tools for music and images, running in the browser: mm-js and VisualSeed.', projets: 'Projects' },
+      fr: { description: 'Des outils libres pour la musique et l’image, qui tournent dans le navigateur : mm-js et VisualSeed.', projets: 'Projets' }
+    };
+    function appliquer(langue) {
+      document.documentElement.lang = langue;
+      document.querySelector('meta[name="description"]').content = textes[langue].description;
+      document.querySelector('.projets').setAttribute('aria-label', textes[langue].projets);
+      document.querySelectorAll('img[data-alt-' + langue + ']').forEach(function (img) {
+        img.alt = img.getAttribute('data-alt-' + langue);
+      });
+      document.querySelectorAll('[data-choix]').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.choix === langue));
+      });
+    }
+    var enregistree = null;
+    try { enregistree = localStorage.getItem('dmong-studio.langue'); } catch (e) {}
+    var langue = enregistree || ((navigator.language || '').toLowerCase().indexOf('fr') === 0 ? 'fr' : 'en');
+    appliquer(langue === 'fr' ? 'fr' : 'en');
+    document.querySelectorAll('[data-choix]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        appliquer(b.dataset.choix);
+        try { localStorage.setItem('dmong-studio.langue', b.dataset.choix); } catch (e) {}
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

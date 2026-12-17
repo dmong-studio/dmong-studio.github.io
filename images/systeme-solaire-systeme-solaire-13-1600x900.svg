@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1600" height="900" viewBox="0 0 1600 900" role="img" stroke-miterlimit="10">
+  <title>Système solaire — graine systeme-solaire-13 — Palette : Synthwave, Étoile : centre, Orbites : 2, Couronne : avec, Compagne : avec</title>
+  <g id="orbites" inkscape:groupmode="layer" inkscape:label="orbites" style="isolation:isolate">
+    <rect x="0" y="0" width="1600" height="900" fill="#1a0933"/>
+    <circle cx="800" cy="450" r="506.3" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="1635.34" cy="287.15" r="48" fill="#05d9e8"/>
+    <circle cx="1442.47" cy="872.52" r="48" fill="#05d9e8"/>
+    <circle cx="395.31" cy="1095.65" r="48" fill="#05d9e8"/>
+    <circle cx="249.31" cy="-100.66" r="48" fill="#05d9e8"/>
+    <circle cx="800" cy="450" r="131.82" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="638.4" cy="306.35" r="14.4" fill="#05d9e8"/>
+    <circle cx="937.5" cy="331.41" r="14.4" fill="#05d9e8"/>
+    <circle cx="935.95" cy="588.74" r="14.4" fill="#05d9e8"/>
+    <circle cx="627.65" cy="599.84" r="14.4" fill="#05d9e8"/>
+    <circle cx="800" cy="450" r="156.66" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="896.37" cy="233.37" r="14.4" fill="#05d9e8"/>
+    <circle cx="980.78" cy="526.61" r="14.4" fill="#05d9e8"/>
+    <circle cx="810.36" cy="709.15" r="14.4" fill="#05d9e8"/>
+    <circle cx="634" cy="577.44" r="14.4" fill="#05d9e8"/>
+    <circle cx="588.43" cy="345.81" r="14.4" fill="#05d9e8"/>
+    <circle cx="800" cy="450" r="394.81" fill="none" stroke="#ff2a6d" stroke-width="2.4"/>
+    <circle cx="1271.58" cy="74.1" r="48" fill="#ff2a6d"/>
+    <circle cx="1420.7" cy="526.6" r="48" fill="#ff2a6d"/>
+    <circle cx="549.89" cy="924.86" r="48" fill="#ff2a6d"/>
+    <circle cx="147.7" cy="489.13" r="48" fill="#ff2a6d"/>
+    <circle cx="295.52" cy="81.03" r="48" fill="#ff2a6d"/>
+    <circle cx="800" cy="450" r="269.97" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="1011.31" cy="165.37" r="28.8" fill="#05d9e8"/>
+    <circle cx="1142.11" cy="646.59" r="28.8" fill="#05d9e8"/>
+    <circle cx="405.65" cy="624.96" r="28.8" fill="#05d9e8"/>
+    <circle cx="472.31" cy="225.13" r="28.8" fill="#05d9e8"/>
+    <circle cx="800" cy="450" r="316.24" fill="none" stroke="#ff2a6d" stroke-width="2.4"/>
+    <circle cx="687.95" cy="-33.18" r="48" fill="#ff2a6d"/>
+    <circle cx="1187.41" cy="246.14" r="48" fill="#ff2a6d"/>
+    <circle cx="475.68" cy="1021.1" r="48" fill="#ff2a6d"/>
+    <circle cx="800" cy="450" r="320.56" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="998.51" cy="65.45" r="28.8" fill="#05d9e8"/>
+    <circle cx="1228.51" cy="637" r="28.8" fill="#05d9e8"/>
+    <circle cx="275.59" cy="555.97" r="28.8" fill="#05d9e8"/>
+    <circle cx="800" cy="450" r="432.03" fill="none" stroke="#ff2a6d" stroke-width="2.4"/>
+    <circle cx="390.25" cy="-97.39" r="48" fill="#ff2a6d"/>
+    <circle cx="584.29" cy="1167.59" r="48" fill="#ff2a6d"/>
+    <circle cx="800" cy="450" r="506" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="83.97" cy="764.41" r="48" fill="#05d9e8"/>
+    <circle cx="127.73" cy="224.75" r="48" fill="#05d9e8"/>
+    <circle cx="1202.39" cy="-253.87" r="48" fill="#05d9e8"/>
+    <circle cx="1522.02" cy="284.68" r="48" fill="#05d9e8"/>
+    <circle cx="1406.76" cy="1066.38" r="48" fill="#05d9e8"/>
+    <circle cx="800" cy="450" r="169.07" fill="none" stroke="#ff2a6d" stroke-width="2.4"/>
+    <circle cx="424.38" cy="455.04" r="28.8" fill="#ff2a6d"/>
+    <circle cx="1087.71" cy="244.04" r="28.8" fill="#ff2a6d"/>
+    <circle cx="1073.08" cy="689.77" r="28.8" fill="#ff2a6d"/>
+  </g>
+  <g id="etoile" inkscape:groupmode="layer" inkscape:label="etoile" style="isolation:isolate;mix-blend-mode:screen">
+    <circle cx="800" cy="450" r="96" fill="#ff2a6d"/>
+  </g>
+  <g id="couronne" inkscape:groupmode="layer" inkscape:label="couronne" style="isolation:isolate;mix-blend-mode:screen">
+    <line x1="800" y1="450" x2="708.9" y2="831.01" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="950" y2="104.5" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="487.13" y2="488.42" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="881.13" y2="274.17" fill="none" stroke="#05d9e8" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="524.56" y2="452.31" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="438.5" y2="428.21" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="435.47" y2="282.66" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="948.66" y2="290.69" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="489.48" y2="362.98" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="472.7" y2="308.56" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="700.27" y2="546.58" fill="none" stroke="#05d9e8" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="667.95" y2="104.4" fill="none" stroke="#05d9e8" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="629.92" y2="349.94" fill="none" stroke="#7b2cbf" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="1069.81" y2="401.99" fill="none" stroke="#7b2cbf" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="654.72" y2="685.32" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="988.63" y2="77.54" fill="none" stroke="#05d9e8" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="648.07" y2="628.42" fill="none" stroke="#ff2a6d" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="512.3" y2="311.94" fill="none" stroke="#05d9e8" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="622.73" y2="778.4" fill="none" stroke="#05d9e8" stroke-width="4.8"/>
+    <line x1="800" y1="450" x2="558.12" y2="244.53" fill="none" stroke="#7b2cbf" stroke-width="4.8"/>
+  </g>
+  <g id="compagne" inkscape:groupmode="layer" inkscape:label="compagne" style="isolation:isolate;mix-blend-mode:screen">
+    <circle cx="1344" cy="216" r="46.02" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="1334.43" cy="295.19" r="7.68" fill="#05d9e8"/>
+    <circle cx="1259.51" cy="221.28" r="7.68" fill="#05d9e8"/>
+    <circle cx="1348.5" cy="142" r="7.68" fill="#05d9e8"/>
+    <circle cx="1405.17" cy="257.97" r="7.68" fill="#05d9e8"/>
+    <circle cx="1344" cy="216" r="119.52" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="1515.87" cy="311.83" r="13.44" fill="#05d9e8"/>
+    <circle cx="1321.3" cy="420.47" r="13.44" fill="#05d9e8"/>
+    <circle cx="1155.91" cy="218.73" r="13.44" fill="#05d9e8"/>
+    <circle cx="1420.18" cy="32.18" r="13.44" fill="#05d9e8"/>
+    <circle cx="1344" cy="216" r="66.51" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="1306.68" cy="116.13" r="7.68" fill="#05d9e8"/>
+    <circle cx="1387.87" cy="327.66" r="7.68" fill="#05d9e8"/>
+    <circle cx="1344" cy="216" r="121" fill="none" stroke="#05d9e8" stroke-width="2.4"/>
+    <circle cx="1480.37" cy="360.58" r="19.2" fill="#05d9e8"/>
+    <circle cx="1228.76" cy="400.29" r="19.2" fill="#05d9e8"/>
+    <circle cx="1146.71" cy="189" r="19.2" fill="#05d9e8"/>
+    <circle cx="1413.11" cy="6.44" r="19.2" fill="#05d9e8"/>
+    <circle cx="1558.32" cy="198.1" r="19.2" fill="#05d9e8"/>
+    <circle cx="1344" cy="216" r="213.93" fill="none" stroke="#ff2a6d" stroke-width="2.4"/>
+    <circle cx="1609.35" cy="384.52" r="19.2" fill="#ff2a6d"/>
+    <circle cx="1064.38" cy="-1.94" r="19.2" fill="#ff2a6d"/>
+  </g>
+</svg>
